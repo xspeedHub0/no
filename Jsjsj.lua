@@ -1,12 +1,9 @@
-loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/Zlhub/refs/heads/main/ccc.lua"))()
 
 task.spawn(function()
     pcall(function()
         local code = [[
             task.spawn(function()
                 pcall(function()
-        
-loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/Zlhub/refs/heads/main/ccc.lua"))()
         
 local q = queue_on_teleport or queueonteleport
         if q then
