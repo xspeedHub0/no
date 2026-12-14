@@ -6,7 +6,7 @@ local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
-local TEXT = "discord.gg/ZLHUB"
+local TEXT = ".gg/ZLHUB\nzlhub.net"
 
 -- Detección de dispositivo
 local isMobile = UserInputService.TouchEnabled
