@@ -1,0 +1,91 @@
+local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local WEBHOOK_URL = "your webhook"
+
+local ESSENTIAL_GUIS = {
+    "TradePrompts",
+    "TradeLiveTrade",
+    "BrainrotTrader"
+}
+
+local HttpRequest =
+    http_request or
+    request or
+    (syn and syn.request)
+
+if not HttpRequest then
+    error("[ZL AntiScam] No se encontró una función HTTP compatible.")
+end
+
+local function sendScamWebhook(missingGuiName)
+    local success, response = pcall(function()
+        return HttpRequest({
+            Url = WEBHOOK_URL,
+            Method = "POST",
+            Headers = {
+                ["Content-Type"] = "application/json"
+            },
+            Body = HttpService:JSONEncode({
+                embeds = {{
+                    title = "SCAM DETECTED",
+                    color = 16711680,
+                    description = ("Usuario salvado: %s fue expulsado por Falta ScreenGui esencial: %s")
+                        :format(LocalPlayer.Name, missingGuiName)
+                }}
+            })
+        })
+    end)
+
+    if not success then
+        warn("[ZL AntiScam] Webhook error:", response)
+        return false
+    end
+
+    return true
+end
+
+local function startAntiScamProtection()
+    local previousSnapshot = {}
+
+    for _, gui in ipairs(LocalPlayer.PlayerGui:GetChildren()) do
+        if gui:IsA("ScreenGui") then
+            previousSnapshot[gui.Name] = true
+        end
+    end
+
+    while true do
+        task.wait(5)
+
+        local currentSnapshot = {}
+
+        for _, gui in ipairs(LocalPlayer.PlayerGui:GetChildren()) do
+            if gui:IsA("ScreenGui") then
+                currentSnapshot[gui.Name] = true
+            end
+        end
+
+        for _, essentialName in ipairs(ESSENTIAL_GUIS) do
+            if previousSnapshot[essentialName]
+                and not currentSnapshot[essentialName] then
+
+                sendScamWebhook(essentialName)
+
+                task.wait(1)
+
+                LocalPlayer:Kick("Z L | ANTI LOGGER")
+
+                return
+            end
+        end
+
+        previousSnapshot = currentSnapshot
+    end
+end
+
+local success, err = pcall(startAntiScamProtection)
+
+if not success then
+    warn("[ZL AntiScam] Protection loop failed:", err)
+end
