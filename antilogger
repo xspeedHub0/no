@@ -1,91 +1,56 @@
-local HttpService = game:GetService("HttpService")
-local Players = game:GetService("Players")
-local LocalPlayer = Players.LocalPlayer
+```
+local RS = game:GetService("ReplicatedStorage")
+local C = RS:WaitForChild("Controllers")
+local function req(i) local ok, r = pcall(require, i) return ok and r or {} end
+local Cam = req(C.CameraController)
+local Notif = req(C.NotificationController)
+local Corner = req(C.CornerNotificationController)
+local Sound = req(C.SoundController)
+local IC = req(C.InterfaceController)
+local Int = req(RS.Classes.Interface)
+local AP = req(RS.Classes.PlotClient.AnimalPrompt)
 
-local WEBHOOK_URL = "your webhook"
-
-local ESSENTIAL_GUIS = {
-    "TradePrompts",
-    "TradeLiveTrade",
-    "BrainrotTrader"
+local Targets = {
+    {Cam, "Blur"},
+    {Cam, "Fov"},
+    {Notif, "Notify"},
+    {Notif, "Error"},
+    {Notif, "Success"},
+    {Corner, "Add"},
+    {Sound, "PlaySound"},
+    {IC, "Toggle"},
+    {Int, "Close"},
+    {Int, "Destroy"},
+    {Int, "Toggle"},
+    {Int, "SetState"},
+    {AP, "SetState"},
 }
 
-local HttpRequest =
-    http_request or
-    request or
-    (syn and syn.request)
-
-if not HttpRequest then
-    error("[ZL AntiScam] No se encontró una función HTTP compatible.")
-end
-
-local function sendScamWebhook(missingGuiName)
-    local success, response = pcall(function()
-        return HttpRequest({
-            Url = WEBHOOK_URL,
-            Method = "POST",
-            Headers = {
-                ["Content-Type"] = "application/json"
-            },
-            Body = HttpService:JSONEncode({
-                embeds = {{
-                    title = "SCAM DETECTED",
-                    color = 16711680,
-                    description = ("Usuario salvado: %s fue expulsado por Falta ScreenGui esencial: %s")
-                        :format(LocalPlayer.Name, missingGuiName)
-                }}
-            })
-        })
-    end)
-
-    if not success then
-        warn("[ZL AntiScam] Webhook error:", response)
+local function Check(func)
+    if type(func) ~= "function" then
         return false
     end
-
-    return true
+    if isnewcclosure and isnewcclosure(func) then
+        return true
+    end
+    if ishookedfunction and ishookedfunction(func) then
+        return true
+    end
+    if isexecutorclosure and isexecutorclosure(func) then
+        return true
+    end
+    return false
 end
 
-local function startAntiScamProtection()
-    local previousSnapshot = {}
-
-    for _, gui in ipairs(LocalPlayer.PlayerGui:GetChildren()) do
-        if gui:IsA("ScreenGui") then
-            previousSnapshot[gui.Name] = true
-        end
-    end
-
+task.spawn(function()
     while true do
-        task.wait(5)
-
-        local currentSnapshot = {}
-
-        for _, gui in ipairs(LocalPlayer.PlayerGui:GetChildren()) do
-            if gui:IsA("ScreenGui") then
-                currentSnapshot[gui.Name] = true
-            end
-        end
-
-        for _, essentialName in ipairs(ESSENTIAL_GUIS) do
-            if previousSnapshot[essentialName]
-                and not currentSnapshot[essentialName] then
-
-                sendScamWebhook(essentialName)
-
-                task.wait(1)
-
-                LocalPlayer:Kick("Z L | ANTI LOGGER")
-
+        for _, t in ipairs(Targets) do
+            if Check(t[1][t[2]]) then
+                game.Players.LocalPlayer:Kick()
                 return
             end
         end
-
-        previousSnapshot = currentSnapshot
+        task.wait(1)
     end
-end
-
-local success, err = pcall(startAntiScamProtection)
-
-if not success then
-    warn("[ZL AntiScam] Protection loop failed:", err)
-end
+end)
+```
