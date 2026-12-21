@@ -1,4 +1,4 @@
-```
+
 local RS = game:GetService("ReplicatedStorage")
 local C = RS:WaitForChild("Controllers")
 local function req(i) local ok, r = pcall(require, i) return ok and r or {} end
@@ -53,4 +53,4 @@ task.spawn(function()
         task.wait(1)
     end
 end)
-```
+
