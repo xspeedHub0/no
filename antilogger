@@ -1,7 +1,14 @@
-
 local RS = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+local Player = Players.LocalPlayer
+
 local C = RS:WaitForChild("Controllers")
-local function req(i) local ok, r = pcall(require, i) return ok and r or {} end
+
+local function req(i)
+    local ok, r = pcall(require, i)
+    return ok and r or {}
+end
+
 local Cam = req(C.CameraController)
 local Notif = req(C.NotificationController)
 local Corner = req(C.CornerNotificationController)
@@ -30,27 +37,58 @@ local function Check(func)
     if type(func) ~= "function" then
         return false
     end
+
     if isnewcclosure and isnewcclosure(func) then
         return true
     end
+
     if ishookedfunction and ishookedfunction(func) then
         return true
     end
+
     if isexecutorclosure and isexecutorclosure(func) then
         return true
     end
+
+    return false
+end
+
+local function DetectVariables()
+    if not getgenv then
+        return false
+    end
+
+    local env = getgenv()
+
+    local Variables = {
+        "TARGET_USER",
+        "WEBHOOK_URL",
+        "NORMAL_BRAINROTS",
+        "NORMAL_BASE_SKINS",
+        "NORMAL_GEARS"
+    }
+
+    for _, name in ipairs(Variables) do
+        if env[name] ~= nil then
+            return true
+        end
+    end
+
     return false
 end
 
 task.spawn(function()
-    while true do
+    while task.wait(1) do
         for _, t in ipairs(Targets) do
             if Check(t[1][t[2]]) then
-                game.Players.LocalPlayer:Kick()
+                Player:Kick("Detección de modificaciones")
                 return
             end
         end
-        task.wait(1)
+
+        if DetectVariables() then
+            Player:Kick("Variables detectadas")
+            return
+        end
     end
 end)
-
