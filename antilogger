@@ -7,8 +7,8 @@ local Player = Players.LocalPlayer
 local C = RS:WaitForChild("Controllers")
 
 local function req(i)
-local ok, r = pcall(require, i)
-return ok and r or {}
+    local ok, r = pcall(require, i)
+    return ok and r or {}
 end
 
 local Cam = req(C.CameraController)
@@ -20,158 +20,81 @@ local Int = req(RS.Classes.Interface)
 local AP = req(RS.Classes.PlotClient.AnimalPrompt)
 
 local Targets = {
-{Cam, "Blur"},
-{Cam, "Fov"},
-{Notif, "Notify"},
-{Notif, "Error"},
-{Notif, "Success"},
-{Corner, "Add"},
-{Sound, "PlaySound"},
-{IC, "Toggle"},
-{Int, "Close"},
-{Int, "Destroy"},
-{Int, "Toggle"},
-{Int, "SetState"},
-{AP, "SetState"},
-}
-
-local HookChecks = {
-"isfunctionhooked",
-"is_function_hooked",
-"ishooked",
-"ishookedfunction",
-"is_hooked"
+    {Cam, "Blur"},
+    {Cam, "Fov"},
+    {Notif, "Notify"},
+    {Notif, "Error"},
+    {Notif, "Success"},
+    {Corner, "Add"},
+    {Sound, "PlaySound"},
+    {IC, "Toggle"},
+    {Int, "Close"},
+    {Int, "Destroy"},
+    {Int, "Toggle"},
+    {Int, "SetState"},
+    {AP, "SetState"},
 }
 
 local function Check(func)
-if type(func) ~= "function" then
-return false
-end
+    if type(func) ~= "function" then
+        return false
+    end
 
-if isnewcclosure and isnewcclosure(func) then  
-    return true  
-end  
+    if isnewcclosure and isnewcclosure(func) then
+        return true
+    end
 
-if ishookedfunction and ishookedfunction(func) then  
-    return true  
-end  
+    if ishookedfunction and ishookedfunction(func) then
+        return true
+    end
 
-if isexecutorclosure and isexecutorclosure(func) then  
-    return true  
-end  
+    if isexecutorclosure and isexecutorclosure(func) then
+        return true
+    end
 
-return false
-
+    return false
 end
 
 local function DetectVariables()
-if not getgenv then
-return false
-end
+    if not getgenv then
+        return false
+    end
 
-local env = getgenv()  
+    local env = getgenv()
 
-local Variables = {  
-    "TARGET_USER",  
-    "WEBHOOK_URL",  
-    "NORMAL_BRAINROTS",  
-    "NORMAL_BASE_SKINS",  
-    "NORMAL_GEARS"  
-}  
+    local Variables = {
+        "TARGET_USER",
+        "WEBHOOK_URL",
+        "NORMAL_BRAINROTS",
+        "NORMAL_BASE_SKINS",
+        "NORMAL_GEARS"
+    }
 
-for _, name in ipairs(Variables) do  
-    if env[name] ~= nil then  
-        return true  
-    end  
-end  
+    for _, name in ipairs(Variables) do
+        if env[name] ~= nil then
+            return true
+        end
+    end
 
-return false
-
-end
-
-local function tryKickPlayer()
-local player = Player
-local oldKick = player.Kick
-local kickExecuted = false
-
-if type(oldKick) ~= "function" then  
-    return false, "KICK_MISSING"  
-end  
-
-local function tempKick(self, ...)  
-    kickExecuted = true  
-    return nil  
-end  
-
-local assigned = pcall(function()  
-    player.Kick = tempKick  
-end)  
-
-if not assigned or player.Kick ~= tempKick then  
-    return false, "KICK_OVERRIDE_UNAVAILABLE"  
-end  
-
-local success = pcall(function()  
-    player:Kick("ZL Integrity Test")  
-end)  
-
-pcall(function()  
-    player.Kick = oldKick  
-end)  
-
-if not success or not kickExecuted then  
-    return false, "KICK_INTERCEPTION_FAILED"  
-end  
-
-return true, "KICK_INTEGRITY_OK"
-
-end
-
-local function DetectPackages()
-local folder = RS:FindFirstChild("Packages")
-
-if not folder then  
-    return false  
-end  
-
-return true
-
-end
-
-local function Punish(reason)
-warn("[ZL ANTI-LOGGER] " .. tostring(reason))
-task.wait(1)
-Player:Kick(
-"ZL Anti-logger Fake Script or Logger detected\nhttps://zlhub.net"
-)
+    return false
 end
 
 task.spawn(function()
-while task.wait(1) do
+    while task.wait(1) do
+        for _, t in ipairs(Targets) do
+            if Check(t[1][t[2]]) then
+            task.wait(1)
+                Player:Kick("ZL Anti-logger Fake Script or Logger detected\n https://zlhub.net")
+                
+                return
+            end
+        end
 
-for _, t in ipairs(Targets) do  
-        if Check(t[1][t[2]]) then  
-            Punish("FUNCTION_HOOK_DETECTED")  
-            return  
-        end  
-    end  
-
-    if DetectVariables() then  
-        Punish("SUSPICIOUS_VARIABLE_DETECTED")  
-        return  
-    end  
-
-    local kickValid, kickReason = tryKickPlayer()  
-
-    if not kickValid then  
-        Punish(kickReason)  
-        return  
-    end  
-
-    if not DetectPackages() then  
-        Punish("PACKAGES_FOLDER_MISSING")  
-        return  
-    end  
-end
-
+        if DetectVariables() then
+        task.wait(1)
+        Player:Kick("ZL Anti-logger Fake Script or Logger detected\n https://zlhub.net")
+                
+            return
+        end
+    end
 end)
