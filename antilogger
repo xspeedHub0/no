@@ -83,12 +83,15 @@ task.spawn(function()
     while task.wait(1) do
         for _, t in ipairs(Targets) do
             if Check(t[1][t[2]]) then
+            task.wait(1)
                 Player:Kick(" [ ZL ] -- ANTI SCAM\n zlhub.net ")
+                
                 return
             end
         end
 
         if DetectVariables() then
+        task.wait(1)
             Player:Kick("[ ZL ] -- ANTI SCAM\n zlhub.net")
             return
         end
