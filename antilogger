@@ -1,3 +1,5 @@
+-- ///// ANTI LOGGER ZL OPEN SOURCE BITCH /////
+
 local RS = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
 local Player = Players.LocalPlayer
