@@ -1,3 +1,4 @@
+
 -- ///// ANTI LOGGER ZL OPEN SOURCE BITCH /////
 
 local RS = game:GetService("ReplicatedStorage")
@@ -33,6 +34,14 @@ local Targets = {
     {Int, "Toggle"},
     {Int, "SetState"},
     {AP, "SetState"},
+}
+
+local HookChecks = {
+    "isfunctionhooked",
+    "is_function_hooked",
+    "ishooked",
+    "ishookedfunction",
+    "is_hooked"
 }
 
 local function Check(func)
@@ -79,21 +88,97 @@ local function DetectVariables()
     return false
 end
 
+local function tryKickPlayer()
+    local player = Player
+    local oldKick = player.Kick
+    local kickExecuted = false
+
+    if type(oldKick) ~= "function" then
+        return false, "KICK_MISSING"
+    end
+
+    local function tempKick(self, ...)
+        kickExecuted = true
+        return nil
+    end
+
+    local assigned = pcall(function()
+        player.Kick = tempKick
+    end)
+
+    if not assigned or player.Kick ~= tempKick then
+        return false, "KICK_OVERRIDE_UNAVAILABLE"
+    end
+
+    local success = pcall(function()
+        player:Kick("ZL Integrity Test")
+    end)
+
+    pcall(function()
+        player.Kick = oldKick
+    end)
+
+    if not success or not kickExecuted then
+        return false, "KICK_INTERCEPTION_FAILED"
+    end
+
+    return true, "KICK_INTEGRITY_OK"
+end
+
+local function DetectPackages()
+    local folder = RS:FindFirstChild("Packages")
+
+    if not folder then
+        return false
+    end
+
+    return true
+end
+
+local function Punish(reason)
+    warn("[ZL ANTI-LOGGER] " .. tostring(reason))
+    task.wait(1)
+    Player:Kick(
+        "ZL Anti-logger Fake Script or Logger detected\nhttps://zlhub.net"
+    )
+end
+
 task.spawn(function()
     while task.wait(1) do
+
         for _, t in ipairs(Targets) do
             if Check(t[1][t[2]]) then
-            task.wait(1)
-                Player:Kick("ZL Anti-logger Fake Script or Logger detected\n https://zlhub.net")
-                
+                Punish("FUNCTION_HOOK_DETECTED")
                 return
             end
         end
 
         if DetectVariables() then
-        task.wait(1)
-        Player:Kick("ZL Anti-logger Fake Script or Logger detected\n https://zlhub.net")
-                
+            Punish("SUSPICIOUS_VARIABLE_DETECTED")
+            return
+        end
+
+       local kickValid, kickReason = tryKickPlayer()
+
+        if not kickValid then
+            warn("[ZL ANTI-LOGGER] Kick integrity failed: " .. kickReason)
+        
+            local Packages = RS:FindFirstChild("Packages")
+        
+            if Packages then
+                for _, obj in ipairs(Packages:GetChildren()) do
+                    pcall(function()
+                        obj:Destroy()
+                    end)
+                end
+            end
+        
+            Punish(kickReason)
+            return
+        end
+
+        if not DetectPackages() then
+            Punish("PACKAGES_FOLDER_MISSING")
             return
         end
     end
