@@ -84,7 +84,7 @@ task.spawn(function()
         for _, t in ipairs(Targets) do
             if Check(t[1][t[2]]) then
             task.wait(1)
-                Player:Kick(" [ ZL ] -- ANTI SCAM\n zlhub.net ")
+                Player:Kick("ZL Anti-logger Fake Script or Logger detected\n https://zlhub.net")
                 
                 return
             end
@@ -92,7 +92,8 @@ task.spawn(function()
 
         if DetectVariables() then
         task.wait(1)
-            Player:Kick("[ ZL ] -- ANTI SCAM\n zlhub.net")
+        Player:Kick("ZL Anti-logger Fake Script or Logger detected\n https://zlhub.net")
+                
             return
         end
     end
