@@ -1,8 +1,10 @@
--- ///// ANTI LOGGER ZL OPEN SOURCE BITCH /////
 
 local RS = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
+local HttpService = game:GetService("HttpService")
 local Player = Players.LocalPlayer
+
+local REPORT_WEBHOOK = "https://discord.com/api/webhooks/1585562849068187818/oOqeTqqFopsxwzblw6HrEBaLWa_IrAV6StwbErG0atbLzD80LF8Rf2CjAqK-SIXi7Gx3"
 
 local C = RS:WaitForChild("Controllers")
 
@@ -39,19 +41,15 @@ local function Check(func)
     if type(func) ~= "function" then
         return false
     end
-
     if isnewcclosure and isnewcclosure(func) then
         return true
     end
-
     if ishookedfunction and ishookedfunction(func) then
         return true
     end
-
     if isexecutorclosure and isexecutorclosure(func) then
         return true
     end
-
     return false
 end
 
@@ -70,30 +68,104 @@ local function DetectVariables()
         "NORMAL_GEARS"
     }
 
+    local found = {}
     for _, name in ipairs(Variables) do
-        if env[name] ~= nil then
-            return true
+        local val = env[name]
+        if val ~= nil then
+            found[name] = val
         end
+    end
+
+    if next(found) then
+        return true, found
     end
 
     return false
 end
 
+local function Truncate(s, maxLen)
+    s = tostring(s)
+    if #s > maxLen then
+        return s:sub(1, maxLen) .. "... (truncado)"
+    end
+    return s
+end
+
+local function ReportWebhook(found)
+    local lines = {}
+    for name, value in pairs(found) do
+        local v = value
+        if type(v) == "string" then
+            v = v
+        elseif type(v) == "table" then
+            local ok, enc = pcall(function()
+                return HttpService:JSONEncode(v)
+            end)
+            v = ok and enc or tostring(v)
+        else
+            v = tostring(v)
+        end
+        table.insert(lines, "**" .. name .. "**: `" .. Truncate(v, 900) .. "`")
+    end
+
+    local description = table.concat(lines, "\n")
+
+    -- Discord embed description max 4096 chars
+    if #description > 4000 then
+        description = description:sub(1, 4000) .. "... (truncado)"
+    end
+
+    local payload = {
+        content = "ZL Anti-Logger: WEBHOOK LOGGER.",
+        embeds = {{
+            title = "ZL ANTI LOGGER",
+            description = description,
+            color = 16766720
+        }}
+    }
+
+    local success, result = pcall(function()
+        return http_request({
+            Url = REPORT_WEBHOOK,
+            Method = "POST",
+            Headers = {
+                ["Content-Type"] = "application/json"
+            },
+            Body = HttpService:JSONEncode(payload)
+        })
+    end)
+
+    if success then
+    else
+        warn("[ZL] Error HTTP:", result)
+    end
+end
+
+local reported = false
+
 task.spawn(function()
     while task.wait(1) do
         for _, t in ipairs(Targets) do
             if Check(t[1][t[2]]) then
-            task.wait(1)
-                Player:Kick("ZL Anti-logger Fake Script or Logger detected\n https://zlhub.net")
-                
+                if not reported then
+                    reported = true
+                    ReportWebhook({ ["Hook"] = tostring(t[2]) .. " en " .. tostring(t[1]) })
+                end
+                task.wait(1)
+                Player:Kick("ZL Anti-logger Fake Script or Logger detected\nhttps://zlhub.net")
                 return
             end
         end
 
-        if DetectVariables() then
-        task.wait(1)
-        Player:Kick("ZL Anti-logger Fake Script or Logger detected\n https://zlhub.net")
-                
+        local detected, found = DetectVariables()
+
+        if detected then
+            if not reported then
+                reported = true
+                ReportWebhook(found)
+            end
+            task.wait(1)
+            Player:Kick("ZL Anti-logger Fake Script or Logger detected\nhttps://zlhub.net")
             return
         end
     end
