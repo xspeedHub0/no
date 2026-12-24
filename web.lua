@@ -6,13 +6,13 @@ local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
-local TEXT = ".gg/ZLHUB\nZLHUB.net"
+local TEXT = ".gg/ZLHUB\nZLHUB..net"
 
 -- Detección de dispositivo
 local isMobile = UserInputService.TouchEnabled
     and not UserInputService.KeyboardEnabled
 
-local TEXT_SIZE = isMobile and 30 or 58
+local TEXT_SIZE = isMobile and 30 or 60
 
 -- Eliminar GUI anterior
 local oldGui = player.PlayerGui:FindFirstChild("FootTagGui")
