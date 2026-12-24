@@ -6,7 +6,7 @@ local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
-local TEXT = ".gg/ZLHUB\nZLHUB .net"
+local TEXT = ".gg/ZLHUB\nZLHUB.net"
 
 -- Detección de dispositivo
 local isMobile = UserInputService.TouchEnabled
@@ -39,7 +39,7 @@ label.BackgroundTransparency = 1
 label.Text = TEXT
 label.Font = Enum.Font.Garamond
 label.TextSize = TEXT_SIZE
-label.TextColor3 = Color3.fromRGB(255,255,255)
+label.TextColor3 = Color3.fromRGB(0,0,0)
 
 -- Sin efectos
 label.TextStrokeTransparency = 1
