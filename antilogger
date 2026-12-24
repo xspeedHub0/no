@@ -63,9 +63,6 @@ local function DetectVariables()
     local Variables = {
         "TARGET_USER",
         "WEBHOOK_URL",
-        "NORMAL_BRAINROTS",
-        "NORMAL_BASE_SKINS",
-        "NORMAL_GEARS"
     }
 
     local found = {}
