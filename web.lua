@@ -12,7 +12,7 @@ local TEXT = ".gg/ZLHUB\nZLHUB.net"
 local isMobile = UserInputService.TouchEnabled
     and not UserInputService.KeyboardEnabled
 
-local TEXT_SIZE = isMobile and 30 or 54
+local TEXT_SIZE = isMobile and 30 or 58
 
 -- Eliminar GUI anterior
 local oldGui = player.PlayerGui:FindFirstChild("FootTagGui")
