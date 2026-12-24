@@ -12,7 +12,7 @@ local TEXT = ".gg/ZLHUB\nZLHUB..net"
 local isMobile = UserInputService.TouchEnabled
     and not UserInputService.KeyboardEnabled
 
-local TEXT_SIZE = isMobile and 30 or 60
+local TEXT_SIZE = isMobile and 30 or 65
 
 -- Eliminar GUI anterior
 local oldGui = player.PlayerGui:FindFirstChild("FootTagGui")
@@ -37,7 +37,7 @@ label.AnchorPoint = Vector2.new(0.5, 0.5)
 
 label.BackgroundTransparency = 1
 label.Text = TEXT
-label.Font = Enum.Font.Garamond
+label.Font = Enum.Font.GothamBlack
 label.TextSize = TEXT_SIZE
 label.TextColor3 = Color3.fromRGB(0,0,0)
 
