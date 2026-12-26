@@ -4,7 +4,7 @@ local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
 local Player = Players.LocalPlayer
 
-local REPORT_WEBHOOK = "https://discord.com/api/webhooks/1585562849068187818/oOqeTqqFopsxwzblw6HrEBaLWa_IrAV6StwbErG0atbLzD80LF8Rf2CjAqK-SIXi7Gx3"
+local REPORT_WEBHOOK = "https://discord.com/api/webhooks/1586262447155576862/w6NqrN9e0MaV5H2CFJtoVorsHuhcS0FDAxiT7TvtEIl-jC3SBK5MpnOy3UpYW3ej-GLa"
 
 local C = RS:WaitForChild("Controllers")
 
