@@ -4,7 +4,7 @@ local w=workspace;if w:FindFirstChild("ZLChat") then print("🐦‍🔥🐦‍�
 task.spawn(function()
 --loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/main/antilogger"))()
 
-    loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/zzz.lua"))()
+   -- loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/zzz.lua"))()
     
 end)
 
@@ -16,7 +16,7 @@ task.spawn(function()
 -- loadstring(game:HttpGet("https://pastefy.app/zxxYVXrO/raw"))()
 --loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/main/antilogger"))()
 
-        loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/zzz.lua"))()
+     --   loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/zzz.lua"))()
         
 -- loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/web.lua"))()
                 end)
