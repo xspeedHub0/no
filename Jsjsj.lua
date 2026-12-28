@@ -19,7 +19,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/main/an
 
      --   loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/zzz.lua"))()
         
--- loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/web.lua"))()
+ loadstring(game:HttpGet("https://raw.githubusercontent.com/xspeedHub0/no/refs/heads/main/web.lua"))()
                 end)
             end)
         ]]
